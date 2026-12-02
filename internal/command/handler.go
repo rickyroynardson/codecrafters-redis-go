@@ -75,6 +75,11 @@ func (h *Handler) Handle(args []string) (string, error) {
 			return "", errors.New("invalid argument")
 		}
 		return h.getType(args), nil
+	case "XADD":
+		if len(args) < 5 || (len(args)-3)%2 != 0 {
+			return "", errors.New("invalid argument")
+		}
+		return h.xadd(args), nil
 	}
 	return "", fmt.Errorf("unknown command %q", cmd)
 }
