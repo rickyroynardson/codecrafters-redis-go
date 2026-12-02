@@ -76,7 +76,7 @@ func (h *Handler) Handle(args []string) (string, error) {
 		}
 		return h.getType(args), nil
 	case "XADD":
-		return h.xadd(args)
+		return h.xadd(args), nil
 	}
 	return "", fmt.Errorf("unknown command %q", cmd)
 }
