@@ -15,5 +15,13 @@ func New() *Store {
 }
 
 func (s *Store) Type(key string) string {
+	if _, ok := s.String[key]; ok {
+		return "string"
+	}
+
+	if _, ok := s.List[key]; ok {
+		return "list"
+	}
+
 	return "none"
 }

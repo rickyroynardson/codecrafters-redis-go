@@ -70,6 +70,15 @@ func (h *Handler) Handle(args []string) (string, error) {
 			return "", errors.New("invalid argument")
 		}
 		return h.blpop(args), nil
+	case "TYPE":
+		if len(args) < 2 {
+			return "", errors.New("invalid argument")
+		}
+		return h.getType(args), nil
 	}
 	return "", fmt.Errorf("unknown command %q", cmd)
+}
+
+func (h *Handler) getType(args []string) string {
+	return resp.SimpleString(h.store.Type(args[1]))
 }
